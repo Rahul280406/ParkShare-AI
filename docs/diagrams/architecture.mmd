@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph Browser["Browser (phone or computer)"]
+    UI["Next.js pages<br/>React, Tailwind, forms"]
+    MAP["MapLibre map<br/>OpenStreetMap data"]
+  end
+  subgraph Server["Next.js server"]
+    PAGES["Server pages<br/>role check in every area"]
+    API["REST API /api<br/>origin, rate limit, role, Zod"]
+    SVC["Services<br/>spaces, bookings, members, admin"]
+    FALL["Built-in ranking engine<br/>(TypeScript copy)"]
+  end
+  REC["Python FastAPI service<br/>weighted recommendation"]
+  subgraph Data["Supabase, or the embedded local demo"]
+    AUTH["Authentication"]
+    DB[("PostgreSQL<br/>row level security,<br/>booking functions")]
+    FILES["Photo storage"]
+  end
+  TILES["OpenFreeMap tiles"]
+  GEO["Nominatim geocoder"]
+  UI --> PAGES
+  UI --> API
+  PAGES --> SVC
+  API --> SVC
+  SVC -->|"runs as the signed-in user"| DB
+  SVC --> AUTH
+  SVC --> FILES
+  SVC -->|"free spaces to rank"| REC
+  SVC -.->|"if the service is down"| FALL
+  SVC --> GEO
+  MAP --> TILES

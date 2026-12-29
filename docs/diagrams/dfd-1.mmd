@@ -1,0 +1,33 @@
+flowchart TB
+  D["Driver"]
+  O["Space owner"]
+  A["Administrator"]
+  P1(("1<br/>Accounts"))
+  P2(("2<br/>Listings"))
+  P3(("3<br/>Search and<br/>recommend"))
+  P4(("4<br/>Bookings"))
+  P5(("5<br/>Moderation"))
+  S1[("D1 Profiles")]
+  S2[("D2 Spaces, photos, hours")]
+  S3[("D3 Bookings")]
+  S4[("D4 Reviews, reports, notifications")]
+  D & O -->|"details, password"| P1
+  P1 <--> S1
+  O -->|"listing, hours, photos"| P2
+  P2 --> S2
+  D -->|"destination, time, filters"| P3
+  S2 -->|"nearby spaces"| P3
+  S3 -->|"busy times"| P3
+  S4 -->|"ratings"| P3
+  P3 -->|"scores and reasons"| D
+  D -->|"space, time, vehicle"| P4
+  O -->|"approve or decline"| P4
+  S2 -->|"price, hours"| P4
+  P4 <-->|"overlap check, booking"| S3
+  P4 -->|"updates"| S4
+  P4 -->|"confirmation, address"| D
+  A -->|"decisions"| P5
+  S4 -->|"open reports"| P5
+  P5 -->|"status"| S1
+  P5 -->|"status"| S2
+  P5 -->|"cancel upcoming"| S3

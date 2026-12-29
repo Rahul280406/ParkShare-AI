@@ -1,0 +1,28 @@
+flowchart LR
+  V(["👤 Visitor"])
+  D(["👤 Driver"])
+  O(["👤 Space owner"])
+  A(["👤 Administrator"])
+  subgraph System["ParkShare AI"]
+    U1(["Search and filter parking"])
+    U2(["View the map"])
+    U3(["Register or log in"])
+    U4(["Contact support"])
+    U5(["Get explained recommendations"])
+    U6(["Book and pay (simulated)"])
+    U7(["Cancel a booking"])
+    U8(["Save, review and report"])
+    U9(["Create and edit listings"])
+    U10(["Set opening hours and prices"])
+    U11(["Approve or decline requests"])
+    U12(["View earnings and reviews"])
+    U13(["Request verification"])
+    U14(["Verify owners"])
+    U15(["Suspend members or listings"])
+    U16(["Resolve reports"])
+    U17(["View platform statistics"])
+  end
+  V --- U1 & U2 & U3 & U4
+  D --- U1 & U2 & U3 & U5 & U6 & U7 & U8
+  O --- U3 & U7 & U9 & U10 & U11 & U12 & U13
+  A --- U3 & U14 & U15 & U16 & U17

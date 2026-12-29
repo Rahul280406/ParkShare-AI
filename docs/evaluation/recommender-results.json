@@ -1,0 +1,115 @@
+{
+  "seed": 2026,
+  "algorithm_version": "1.0.0",
+  "counts": {
+    "requests": 1000,
+    "no_candidate_nearby": 4,
+    "no_usable_space": 104,
+    "compared": 892,
+    "choice_of_two_or_more": 695
+  },
+  "same_pick_percent": 91.7,
+  "summary": [
+    {
+      "Method": "Nearest (ignores time)",
+      "Usable (%)": 56.614,
+      "Avg distance (km)": 1.081,
+      "Avg price (Rs/hour)": 36.376,
+      "Avg security points (0-100)": 45.628,
+      "Covered (%)": 42.152,
+      "Avg best-overall score*": 42.587
+    },
+    {
+      "Method": "Nearest that is free",
+      "Usable (%)": 100.0,
+      "Avg distance (km)": 1.699,
+      "Avg price (Rs/hour)": 32.718,
+      "Avg security points (0-100)": 36.177,
+      "Covered (%)": 27.242,
+      "Avg best-overall score*": 71.394
+    },
+    {
+      "Method": "ParkShare: best overall",
+      "Usable (%)": 100.0,
+      "Avg distance (km)": 1.723,
+      "Avg price (Rs/hour)": 31.692,
+      "Avg security points (0-100)": 35.291,
+      "Covered (%)": 26.233,
+      "Avg best-overall score*": 71.596
+    },
+    {
+      "Method": "ParkShare: nearest",
+      "Usable (%)": 100.0,
+      "Avg distance (km)": 1.702,
+      "Avg price (Rs/hour)": 32.572,
+      "Avg security points (0-100)": 36.306,
+      "Covered (%)": 27.803,
+      "Avg best-overall score*": 71.509
+    },
+    {
+      "Method": "ParkShare: lowest price",
+      "Usable (%)": 100.0,
+      "Avg distance (km)": 2.193,
+      "Avg price (Rs/hour)": 24.674,
+      "Avg security points (0-100)": 23.408,
+      "Covered (%)": 7.623,
+      "Avg best-overall score*": 68.832
+    },
+    {
+      "Method": "ParkShare: better security",
+      "Usable (%)": 100.0,
+      "Avg distance (km)": 2.144,
+      "Avg price (Rs/hour)": 38.706,
+      "Avg security points (0-100)": 48.638,
+      "Covered (%)": 52.13,
+      "Avg best-overall score*": 68.434
+    }
+  ],
+  "paired": [
+    {
+      "Difference (best overall minus nearest free)": "Distance (km)",
+      "Mean": 0.024,
+      "95% interval": "0.02 to 0.03"
+    },
+    {
+      "Difference (best overall minus nearest free)": "Price (Rs/hour)",
+      "Mean": -1.026,
+      "95% interval": "-1.45 to -0.63"
+    },
+    {
+      "Difference (best overall minus nearest free)": "Security points",
+      "Mean": -0.886,
+      "95% interval": "-1.59 to -0.22"
+    }
+  ],
+  "speed": [
+    {
+      "candidates": 40,
+      "runs": 60,
+      "mean_ms": 0.388,
+      "median_ms": 0.386,
+      "p95_ms": 0.454
+    },
+    {
+      "candidates": 200,
+      "runs": 60,
+      "mean_ms": 1.868,
+      "median_ms": 1.855,
+      "p95_ms": 1.994
+    },
+    {
+      "candidates": 1000,
+      "runs": 60,
+      "mean_ms": 10.502,
+      "median_ms": 10.049,
+      "p95_ms": 10.734
+    },
+    {
+      "candidates": 5000,
+      "runs": 25,
+      "mean_ms": 59.132,
+      "median_ms": 56.233,
+      "p95_ms": 82.497
+    }
+  ]
+}

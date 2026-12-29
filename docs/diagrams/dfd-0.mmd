@@ -1,0 +1,13 @@
+flowchart LR
+  D["Driver"]
+  O["Space owner"]
+  A["Administrator"]
+  P(("0<br/>ParkShare AI"))
+  D -->|"destination, time, preferences, booking"| P
+  P -->|"ranked spaces, confirmation, address"| D
+  O -->|"listing, hours, prices, decisions"| P
+  P -->|"requests, earnings, reviews"| O
+  A -->|"verification, suspension, report updates"| P
+  P -->|"statistics, reports"| A
+  P -->|"place name"| G["Nominatim geocoder"]
+  G -->|"coordinates"| P

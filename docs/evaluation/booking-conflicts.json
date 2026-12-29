@@ -1,0 +1,31 @@
+{
+  "pool_size": 40,
+  "rows": [
+    {
+      "protection": "create_booking() with row lock",
+      "attempts": 400,
+      "slots": 40,
+      "accepted": 40,
+      "refused_as_conflict": 360,
+      "refused_as_deadlock": 0,
+      "other_errors": 0,
+      "overlapping_pairs_stored": 0,
+      "total_ms": 281,
+      "median_ms": 208,
+      "p95_ms": 273
+    },
+    {
+      "protection": "exclusion constraint alone",
+      "attempts": 400,
+      "slots": 40,
+      "accepted": 40,
+      "refused_as_conflict": 360,
+      "refused_as_deadlock": 0,
+      "other_errors": 0,
+      "overlapping_pairs_stored": 0,
+      "total_ms": 476,
+      "median_ms": 215,
+      "p95_ms": 451
+    }
+  ]
+}

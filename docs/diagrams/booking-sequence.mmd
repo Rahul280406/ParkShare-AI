@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor D1 as Driver A
+  actor D2 as Driver B
+  participant API as Next.js API
+  participant DB as PostgreSQL
+  D1->>API: Book space 7, 10:00 to 13:00
+  D2->>API: Book space 7, 11:00 to 12:00
+  API->>DB: create_booking() for A
+  API->>DB: create_booking() for B
+  Note over DB: A locks the row<br/>of space 7. B waits.
+  DB->>DB: A: hours, vehicle, price, overlap checks pass
+  DB-->>API: A confirmed, lock released
+  DB->>DB: B: the overlap check finds A
+  DB-->>API: SLOT_TAKEN
+  API-->>D1: 201 Created
+  API-->>D2: 409 Conflict, choose another time
+  Note over DB: bookings_no_overlap refuses<br/>an overlap even if other<br/>code skips the lock.

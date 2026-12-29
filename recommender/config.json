@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "profiles": {
+    "best":     { "distance": 0.35, "price": 0.30, "availability": 0.20, "quality": 0.15 },
+    "price":    { "distance": 0.15, "price": 0.70, "availability": 0.10, "quality": 0.05 },
+    "nearest":  { "distance": 0.60, "price": 0.15, "availability": 0.15, "quality": 0.10 },
+    "security": { "distance": 0.20, "price": 0.15, "availability": 0.15, "quality": 0.50 }
+  },
+  "defaults": { "max_distance_km": 5, "price_ceiling_hourly": 120, "limit": 10 },
+  "availability": { "base": 60, "buffer_minutes": 60 },
+  "quality": {
+    "parts": { "security": 0.45, "rating": 0.25, "covered": 0.15, "verified": 0.15 },
+    "security_points": { "cctv": 30, "guard": 25, "gated": 20, "access_control": 15, "lighting": 10 },
+    "rating_prior_mean": 3.5,
+    "rating_prior_weight": 5
+  }
+}
